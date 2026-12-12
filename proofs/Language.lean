@@ -4,6 +4,7 @@ import SubstitutionLaws
 import GeneralizationLaws
 import DefinitionLaws
 import ProfileLaws
+import FragmentLaws
 import OccurrenceLaws
 
 /- SCIR LANGUAGE SPECIFICATION, native format 1.0
@@ -276,6 +277,34 @@ import OccurrenceLaws
    it. Text saying completed or approved is not proof or authority. Contradiction,
    cyclic replacements, approval, privacy and effective-record policy belong to
    the consuming application.
+
+   fragments/1 (optional, before working/1 admission)
+
+   A fragment is an ordered list of locally well-formed working records with
+   distinct IDs. The only deferred check is resolution of explicit references.
+   Provides is the set of IDs, Uses is the set of referenced IDs anywhere in
+   the records, and Needs is Uses minus Provides. Derive them from the trees.
+   A claimed interface cannot discharge an obligation. With one collection and
+   agreed profile and vocabulary, linking is ordered append on disjoint IDs.
+   A collision fails even for identical records. The result provides the union
+   of the two Provides sets. Its Needs is the union of both Needs sets minus
+   that combined Provides set. Intermediate results may be open. Parentheses
+   do not affect admissibility or order. Permuting files can change the digest.
+   Admission to working/1 rechecks the full linked document including reference
+   resolution. A digest commits to the ordered document, independently of file
+   boundaries. Bind the collection and vocabulary separately when consuming it.
+   FragmentLaws proves interface composition, compatibility reassociation and
+   reachable-ID supply over the projection to IDs and outgoing references.
+   Extraction, text codecs, resource limits and provenance are outside the proof.
+
+   An experimental record spelling can lower ID : Kind = expr @key=expr to
+   record(ID, Kind, expr, "scir.kw"(key(expr))). Omit the container when no
+   fields are present. Sort distinct field keys. A reader may offer &id, t"text"
+   and [x, y] as explicit reference, text and positional tuple, respectively.
+   This is a separate opt-in surface, independent of notation/1. Require that
+   lowering a printed record recovers the entire structured tree. Whitespace,
+   comments and original quoting need not survive. No new native constructor
+   or implicit interpretation of application-specific templates is introduced.
 
    scir-change/1: retained guarded request contract
 
