@@ -1,6 +1,7 @@
 import Lean
 import SymbolLaws
 import SubstitutionLaws
+import GeneralizationLaws
 import DefinitionLaws
 import ProfileLaws
 import OccurrenceLaws
@@ -109,6 +110,15 @@ import OccurrenceLaws
    SubstitutionLaws proves identity, composition, its independent structural
    relation, and successful-match reconstruction under the stated domains. It
    does not prove the native pattern parser or general matcher completeness.
+
+   Syntactic generalization takes two ground terms. Equal heads of equal
+   arity are retained and corresponding children generalized recursively.
+   Otherwise the entire ordered disagreement pair names one variable.
+   The same pair at different paths names the same variable. Orientation,
+   order and arity matter. GeneralizationLaws proves both reconstructions
+   and least generality under ordinary simultaneous first-order substitution
+   with total ground assignments. This operation introduces no native syntax,
+   binding, equational theory, sequence variables or implicit definitions.
 
    Relabeling is a distinct operation S → R on every head, simultaneously. It
    preserves arities, order, occurrence paths and multiplicities. SymbolLaws proves
